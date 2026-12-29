@@ -7,10 +7,45 @@
 //   render: om harFel → <div role="alert"><p>Oj, något gick fel på sidan.</p>
 //             <button type="button" onClick={() => this.setState({ harFel: false })}>Försök igen</button></div>
 //           annars this.props.children
-import type { ReactNode } from "react";
+import React, { type ErrorInfo, type ReactNode } from "react";
 
-type Props = { children: ReactNode };
+// type Props = { children: ReactNode };
 
-export default function ErrorBoundary({ children }: Props) {
-  return <>{children}</>;
+// export default function ErrorBoundary({ children }: Props) {
+//   return <>{children}</>;
+// }
+
+interface Props {
+  children?: ReactNode;
+}
+
+interface State {
+  harFel: boolean;
+}
+
+export default class ErrorBoundary extends React.Component<Props, State> {
+  state: State = { harFel: false };
+  public static getDerivedStateFromError(): State {
+    return { harFel: true };
+  }
+  public componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error("ErrorBoundary fångade:", error, info.componentStack);
+  }
+  render() {
+    if (this.state.harFel) {
+      return (
+        <div role="alert">
+          <p>Oj, något gick fel på sidan.</p>
+          <button
+            type="button"
+            onClick={() => this.setState({ harFel: false })}
+          >
+            Försök igen
+          </button>
+        </div>
+      );
+    } else {
+      return this.props.children;
+    }
+  }
 }
