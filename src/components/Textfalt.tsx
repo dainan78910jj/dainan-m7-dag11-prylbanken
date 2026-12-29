@@ -16,6 +16,8 @@ type TextfaltProps = {
 };
 
 export default function Textfalt(props: TextfaltProps) {
+  const FEL_ID = `fel-${props.namn}`;
+
   return (
     <>
       <label>
@@ -27,11 +29,11 @@ export default function Textfalt(props: TextfaltProps) {
           value={props.varde}
           onChange={props.onChange}
           aria-invalid={props.fel ? true : undefined}
-          aria-describedby={props.fel ? `fel-${props.namn}` : undefined}
+          aria-describedby={props.fel ? FEL_ID : undefined}
         />
       </label>
       {props.fel && (
-        <p id={`fel-${props.namn}`} className="formular__fel">
+        <p id={FEL_ID} className="formular__fel">
           {props.fel}
         </p>
       )}
